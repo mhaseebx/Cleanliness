@@ -11,6 +11,7 @@ const LoginSignup = () => {
             <div className='w-[100%]'>
                 <img className='w-[100%] h-[100%]' src={background} />
             </div>
+            
 
             <form action="">
                 <div className=" w-[100%] text-white mt-16 flex justify-center items-center absolute top-32">
