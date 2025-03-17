@@ -9,6 +9,7 @@ import InterviewSchedule from './Pages/InterviewSchedule'
 import UpcomingInterviews from './Pages/UpcomingInterviews'
 import Contact from './Pages/Contact'
 import Footer from './Components/Footer/Footer'
+import ProtectedRoute from './Components/ProtectedRoute'
 
 function App() {
 
@@ -19,11 +20,26 @@ function App() {
         <Routes>
           <Route path='/' element={<Home />} />
           <Route path='/about' element={<About />} />
-          <Route path='/interview-schedule' element={<InterviewSchedule />} />
+          <Route 
+            path='/interview-schedule' 
+            element={
+              <ProtectedRoute>
+                <InterviewSchedule />
+              </ProtectedRoute>
+            } 
+          />
           <Route path='/login-signup' element={<LoginSignup />} />
-          <Route path='/upcoming-interviews' element={<UpcomingInterviews />} />
+          <Route 
+            path='/upcoming-interviews' 
+            element={
+              <ProtectedRoute>
+                <UpcomingInterviews />
+              </ProtectedRoute>
+            } 
+          />
           <Route path='/contact-us' element={<Contact />} />
         </Routes>
+        <Footer />
       </Router>
     </>
   )
